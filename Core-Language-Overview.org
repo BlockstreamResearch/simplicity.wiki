@@ -62,7 +62,7 @@ By taking repeated products of the Bit Type we can define types for integers of 
 and so on for other powers of 2.
 (Alternatively written as ~TWO^2~, ~TWO^4~, …)
 
-We use hexadecimal notation to denote value of these word types.
+We use hexadecimal notation to denote values of these word types.
 For example,
 
 : 6 := ⟨⟨0,1⟩,⟨1,0⟩⟩ : 𝟚⁴
