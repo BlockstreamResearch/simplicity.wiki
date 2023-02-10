@@ -250,4 +250,6 @@ Given three bits, return true if and only if the majority of the inputs are true
 : maj := cond (cond (unit ; scribe(1) iden) (cond iden (unit ; scribe(0))) : 𝟚 × (𝟚 × 𝟚) ⊢ 𝟚
 
 ** Jets
-While, in principle, you can write any function just using Simplicity's basic combinators, In practice we use [[Jets]] to provide functions for integer arithmetic and the like.
+While, in principle, you can write any function just using Simplicity's basic combinators, In practice we use [[Jets]] to provide functions for integer arithmetic and cryptographic operations and the like.
+
+Jets are like language intrinsics.  Every jet is formally specified by a Simplicity expression that precisely defines the jet's intended behaviour.
