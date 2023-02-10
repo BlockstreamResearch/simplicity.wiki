@@ -60,6 +60,6 @@ and so on for other powers of 2.
 We use hexidecimal notation to denote value of these word types.
 For example,
 
-: 6 := ⟨⟨0,1⟩,⟨1,0⟩⟩: 𝟚⁴
-: b := ⟨⟨1,0⟩,⟨1,1⟩⟩: 𝟚⁴
-: cafe := ⟨⟨c,a⟩,⟨f,e⟩⟩: 𝟚¹⁶
+: 6 := ⟨⟨0,1⟩,⟨1,0⟩⟩ : 𝟚⁴
+: b := ⟨⟨1,0⟩,⟨1,1⟩⟩ : 𝟚⁴
+: cafe := ⟨⟨c,a⟩,⟨f,e⟩⟩ : 𝟚¹⁶
