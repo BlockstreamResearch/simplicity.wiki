@@ -140,7 +140,7 @@ The composition combinator pipes the output of one subexpession into another.
 The pair combinator runs two subexpressions on the same input, combining their results into a pair.
 : ⟦pair s t⟧(a) := ⟨⟦s⟧(a),⟦t⟧(a)⟩
 
-(Alternatively written as ~s▵t~ or ~s &&& t~.)
+(Alternatively written as ~s ▵ t~ or ~s &&& t~.)
 
 *** Case Combinator
 :        s : A × C ⊢ D
@@ -198,6 +198,16 @@ For that reason we define special notation for this sort of composition
 
 This notation is designed to resemble a binary number indicating the argument's position.
 While not a perfect analogy, this behaves much like a [[https://en.wikipedia.org/wiki/De_Bruijn_index][De Bruijn index]].
+
+*** Scribe
+As mentioned before, the Simplicity expression language only denotes functions and not values.
+However, it is possible to use values in Simplicity by treating them as functions from the ~𝟙~ type.
+We use ~scribe~ to denote such functions.
+
+:      scribe⟨⟩ := unit : 𝟙 ⊢ 𝟙
+: scribe(σᴸ(a)) := injl scribe(a) : 𝟙 ⊢ A + B
+: scribe(σᴿ(b)) := injr scribe(b) : 𝟙 ⊢ A + B
+:   scribe⟨a,b⟩ := scribe(a) ▵ scribe(b) : 𝟙 ⊢ A × B
 
 ** Example Expressions
 
