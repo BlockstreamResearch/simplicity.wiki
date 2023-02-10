@@ -154,6 +154,8 @@ The case combinator runs one of two subexpressions depending on whether the valu
 
 (In the Haskell implementation ~match~ is used instead of ~case~ because ~case~ is a reserved word in Haskell.)
 
+The ~C~ type provides "context" for the case expression that is data to be shared with both branches.
+
 *** Take and Drop Combinators
 :      s : A ⊢ C
 : ------------------
@@ -209,7 +211,39 @@ We use ~scribe~ to denote such functions.
 : scribe(σᴿ(b)) := injr scribe(b) : 𝟙 ⊢ A + B
 :   scribe⟨a,b⟩ := scribe(a) ▵ scribe(b) : 𝟙 ⊢ A × B
 
+*** Conditional
+We define specialization of the ~case~ expression applied to Bits.
+
+:        s : C ⊢ D
+:        t : C ⊢ D
+: ----------------------------------------------
+: cond s t := case (drop t) (drop s) : 𝟚 × C ⊢ D
+
+⚠ The arguments to ~cond~ are the reverse of those to ~case~.
+In programming typically we expect the "then" branch to come before the "else" branch in a conditional, whereas the ~case~ combinator expects the branch for "left" values before the branch for "right" values.
+
 ** Example Expressions
+
+The follow examples are for illustration purposes, and are not necessarily part of any standard library of Simplicity expressions as written.
+
+*** Negating a Bit
+
+The following expression uses ~cond~ to negate a bit.
+Because there is no "context" for this conditional, we have to explicitly add an empty context of type ~𝟙~.
+
+: not : iden ▵ unit ; cond scribe(0) scribe(1) : 𝟚 ⊢ 𝟚
+
+*** Binary Choice
+
+The following expression uses a bit to select between two values of the same type.
+
+: ch := cond OH IH : 𝟚 × (A × A) ⊢ A
+
+*** Exclusive Or of Two Bits
+
+The following expression defines the ~xor~ of two bits.
+
+: xor := cond not iden : 𝟚 × 𝟚 ⊢ 𝟚
 
 ** Jets
 
