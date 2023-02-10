@@ -95,10 +95,10 @@ This is okay because values are never directly used in Simplicity
 Simplicity expressions always denote functions.
 We write ~e : A ⊢ B~ (or alternatively ~e : A |- B~) to mean that an expression ~e~ denotes a function from type ~A~ to type ~B~.
 
-Below write the semantics of expressions as ~〚e〛(a) := b~ for values ~a : A~ and ~b : B~.
+Below write the semantics of expressions as ~⟦e⟧(a) := b~ for values ~a : A~ and ~b : B~.
 However, this is only used to define the meaning of expressions.
-The notation ~〚e〛(a)~ is not part of the Simplicity language.
-Only expressions themselves make up the Simplicity language.
+The notation ~⟦e⟧(a)~ is not part of the Simplicity language.
+Only expressions themselves make up the Simplicity expression language.
 
 ** Basic Expressions
 There are two basic expressions in Simplicity
@@ -107,10 +107,50 @@ There are two basic expressions in Simplicity
 : iden : A ⊢ A
 
 The identity expression is a function that returns its argument.
-: 〚iden〛(a) := a
+: ⟦iden⟧(a) := a
 
 *** Unit Expression
 : unit : A ⊢ 𝟙
 
 The unit expression is a function that ignores its argument and returns the one value of the unit type.
-: 〚unit〛(a) := ⟨⟩
+: ⟦unit⟧(a) := ⟨⟩
+
+** Basic Combinators
+There rest of the core Simplicity expression language is form from combinators, which takes subexpressions and combine them to form new expressions.
+
+We define the type rules for these combinators below, separating the typing requirements of their subexpression with a horizontal line.
+
+*** Composition Combinator
+:        s : A ⊢ B
+:        t : B ⊢ C
+: ----------------
+: comp s t : A ⊢ C
+
+The composition combinator pipes the output of one subexpession into another.
+: ⟦comp s t⟧(a) := ⟦t⟧(⟦s⟧(a))
+
+(Alternatively written as ~s;t~ or ~s >>> t~.)
+
+*** Pair Combinator
+:        s : A ⊢ B
+:        t : A ⊢ C
+: --------------------
+: pair s t : A ⊢ B × C
+
+The pair combinator runs two subexpressions on the same input, combining their results into a pair.
+: ⟦pair s t⟧(a) := ⟨⟦s⟧(a),⟦t⟧(a)⟩
+
+(Alternatively written as ~s▵t~ or ~s &&& t~.)
+
+*** Case Combinator
+:        s : A × C ⊢ D
+:        t : B × C ⊢ D
+: --------------------------
+: case s t : (A + B) × C ⊢ D
+
+The case combinator runs one of two subexpressions depending on whether the value in the first component of a pair is tagged left or right.
+: ⟦case s t⟧⟨σᴸ(a), c⟩ := ⟦s⟧⟨a, c⟩
+: ⟦case s t⟧⟨σᴿ(b), c⟩ := ⟦t⟧⟨b, c⟩
+
+(In the Haskell implementation ~match~ is used instead of ~case~ because ~case~ is a reserved word in Haskell.)
+
