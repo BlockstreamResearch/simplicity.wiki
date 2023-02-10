@@ -4,7 +4,8 @@ It has been designed for use as a machine language for blockchains, but also has
 * Simplicity Types
 Simplicity is a typed language.
 We write ~a : A~ to mean that a value ~a~ has type ~A~.
-However, be aware that [[#simplicity-expressions][Simplicity expressions]] only denote functions, and never values.
+
+⚠ Be aware that [[#simplicity-expressions][Simplicity expressions]] only denote functions, and never values.
 
 ** Basic Types
 Types in Simplicity come in three forms.
@@ -27,7 +28,7 @@ When ~a : A~ and ~b : B~ then
 and
 : σᴿ(b) : A + B
 
-Note that for the type ~A + A~, the values ~σᴸ(a)~ and ~σᴿ(a)~ are distinct.
+⚠ For the type ~A + A~, the values ~σᴸ(a)~ and ~σᴿ(a)~ are distinct.
 
 *** Product Type
 
@@ -86,7 +87,8 @@ All types in Simplicity are finite.
 The notation for types can be used to count the number of different values that a type has.
 For example, the type ~𝟚 + 𝟚⁴~ has 18 different values in total.
 
-Be aware that for types, parentheses matter.  So ~(𝟚 + 𝟚) + 𝟚~ and ~𝟚 + (𝟚 + 𝟚)~ are distinct types, even though the both contain 6 values.
+⚠ Be aware that for types, parentheses matter.
+The type ~(𝟚 + 𝟚) + 𝟚~ and ~𝟚 + (𝟚 + 𝟚)~ are distinct, even though they both contain 6 values.
 
 * Simplicity Expressions
 
@@ -95,7 +97,7 @@ This is okay because values are never directly used in Simplicity
 Simplicity expressions always denote functions.
 We write ~e : A ⊢ B~ (or alternatively ~e : A |- B~) to mean that an expression ~e~ denotes a function from type ~A~ to type ~B~.
 
-Below write the semantics of expressions as ~⟦e⟧(a) := b~ for values ~a : A~ and ~b : B~.
+⚠ Below we write the semantics of expressions as ~⟦e⟧(a) := b~ for values ~a : A~ and ~b : B~.
 However, this is only used to define the meaning of expressions.
 The notation ~⟦e⟧(a)~ is not part of the Simplicity language.
 Only expressions themselves make up the Simplicity expression language.
@@ -224,7 +226,7 @@ In programming typically we expect the "then" branch to come before the "else" b
 
 ** Example Expressions
 
-The follow examples are for illustration purposes, and are not necessarily part of any standard library of Simplicity expressions as written.
+⚠ The following examples are for illustration purposes, and are not necessarily part of any standard library of Simplicity expressions as written.
 
 *** Negating a Bit
 
