@@ -14,3 +14,52 @@ However, be aware that Simplicity expressions only denote functions, and never v
 ** Unit Type
 The unit type has only one value, the empty tuple
 : ⟨⟩ : 𝟙
+
+** Sum Type
+A value for a sum type is either a value from the left type, or a value from the right type.
+We label which side a value is from using a ~σ~ tag.
+
+When ~a : A~ and ~b : B~ then
+
+: σᴸ(a) : A + B
+and
+: σᴿ(b) : A + B
+
+Note that for the type ~A + A~, the values ~σᴸ(a)~ and ~σᴿ(a)~ are distinct.
+
+** Product Type
+
+A value for a product type is a pair of values.
+
+When ~a : A~ and ~b : B~ then
+
+: ⟨a,b⟩ : A × B
+
+** Bit Type
+All other types in Simplicity are combinations of these three forms of types.
+
+The type for bits, aka the Boolean type, is defined as
+: 𝟚 := 𝟙 + 𝟙
+
+It has exactly two values, which we label as ~0~ and ~1~.
+
+: 0 := σᴸ⟨⟩ : 𝟚
+: 1 := σᴿ⟨⟩ : 𝟚
+
+** Word Types
+By taking repeated products of the Bit Type we can define types for integers of various bit widths.
+
+: 𝟚¹ := 𝟚
+: 𝟚² := 𝟚¹ × 𝟚¹
+: 𝟚⁴ := 𝟚² × 𝟚²
+: 𝟚⁸ := 𝟚⁴ × 𝟚⁴
+: …
+
+and so on for other powers of 2.
+
+We use hexidecimal notation to denote value of these word types.
+For example,
+
+: 6 := ⟨⟨0,1⟩,⟨1,0⟩⟩: 𝟚⁴
+: b := ⟨⟨1,0⟩,⟨1,1⟩⟩: 𝟚⁴
+: cafe := ⟨⟨c,a⟩,⟨f,e⟩⟩: 𝟚¹⁶
