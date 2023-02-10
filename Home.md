@@ -1,1 +1,1 @@
-Welcome to the simplicity wiki!
+Welcome to the Simplicity wiki!
