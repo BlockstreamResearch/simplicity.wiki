@@ -1,0 +1,16 @@
+Simplicity is a simple, low-level, purely-functional, non-recursive language based on the [[https://en.wikipedia.org/wiki/Sequent_calculus][sequent calculus]] instead of the lambda calculus.
+It has been designed for use as a machine language for blockchains, but also has applications to mathematical [[Circuts|circuit construction]].
+
+** Types
+Types in Simplicity come in three forms.
+
+- The unit type :: ~𝟙~
+- A sum (or disjoint union) of two types :: ~A + B~
+- A product of two types :: ~A × B~
+
+We write ~a : A~ to mean that a value ~a~ has type ~A~.
+However, be aware that Simplicity expressions only denote functions, and never values.
+
+*** Unit Type
+The unit type has only one value, the empty tuple
+: ⟨⟩ : 𝟙
