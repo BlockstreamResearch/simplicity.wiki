@@ -154,3 +154,53 @@ The case combinator runs one of two subexpressions depending on whether the valu
 
 (In the Haskell implementation ~match~ is used instead of ~case~ because ~case~ is a reserved word in Haskell.)
 
+*** Take and Drop Combinators
+:      s : A ⊢ C
+: ------------------
+: take s : A × B ⊢ C
+
+:      s : B ⊢ C
+: ------------------
+: drop s : A × B ⊢ C
+
+These combinators take one of the two values from a pair and runs the subexpression on it.
+: ⟦take s⟧⟨a, b⟩ := ⟦s⟧(a)
+: ⟦drop s⟧⟨a, b⟩ := ⟦s⟧(b)
+
+*** Left and Right Injection Combinators
+:      s : A ⊢ B
+: ------------------
+: injl s : A ⊢ B + C
+
+:      s : A ⊢ C
+: ------------------
+: injr s : A ⊢ B + C
+
+These combinators run their subexpression and wrap its result in either a left tag or a right tag.
+: ⟦injl s⟧(a) := σᴸ(⟦s⟧(a))
+: ⟦injr s⟧(a) := σᴿ(⟦s⟧(a))
+
+** Derived Expressions
+
+*** Debruin Indices
+Simplicity expressions always denote functions of a single input type.
+If you wish to define a function of multiple arguments, it is necessary to form a product of all those argument types.
+
+When working with such a function, you will typically use combinations of ~take~ and ~drop~ to extract those arguments from a nested tuple.
+For that reason we define special notation for this sort of composition
+
+:   H := iden
+:  OH := take iden
+:  IH := drop iden
+: OOH := take (take iden)
+: OIH := take (drop iden)
+: …
+
+This notation is designed to resemble a binary number indicating the argument's position.
+While not a perfect analogy, this behaves much like a [[https://en.wikipedia.org/wiki/De_Bruijn_index][De Bruijn index]].
+
+** Example Expressions
+
+** Jets
+
+While, in principle, you can write any function just using Simplicity's basic combinators, In practice we use [[Jets]] to provide functions for integer arithmetic and the like.
