@@ -19,7 +19,7 @@ The unit type has only one value, the empty tuple
 : ⟨⟩ : 𝟙
 
 *** Sum Type
-A value for a sum type is either a value from the left type, or a value from the right type.
+A value of a sum type is either a value from the left type, or a value from the right type.
 We label which side a value is from using a ~σ~ tag.
 
 When ~a : A~ and ~b : B~ then
@@ -31,8 +31,7 @@ and
 ⚠ For the type ~A + A~, the values ~σᴸ(a)~ and ~σᴿ(a)~ are distinct.
 
 *** Product Type
-
-A value for a product type is a pair of values.
+A value of a product type is a pair of values.
 
 When ~a : A~ and ~b : B~ then
 
@@ -71,7 +70,6 @@ For example,
 : cafe := ⟨⟨c,a⟩,⟨f,e⟩⟩ : 𝟚¹⁶
 
 *** Option Type
-
 We can turn a type into an optional type by summing it with a unit type.
 This can be used to indicate an optional parameter of a function or for adding a failure case to the result type of a function.
 
@@ -88,22 +86,22 @@ The notation for types can be used to count the number of different values that 
 For example, the type ~𝟚 + 𝟚⁴~ has 18 different values in total.
 
 ⚠ Be aware that for types, parentheses matter.
-The type ~(𝟚 + 𝟚) + 𝟚~ and ~𝟚 + (𝟚 + 𝟚)~ are distinct, even though they both contain 6 values.
+The type ~(𝟚 + 𝟚) + 𝟚~ and ~𝟚 + (𝟚 + 𝟚)~ are distinct, even though both types contain 6 values.
 
 * Simplicity Expressions
-
-Perhaps you noticed that the various values in Simplicity are hard to type on your keyboard.
-This is okay because values are never directly used in Simplicity
+You may have noticed that the various values in Simplicity are hard to type on your keyboard.
+This is okay because values are never directly used in Simplicity.
 Simplicity expressions always denote functions.
+
 We write ~e : A ⊢ B~ (or alternatively ~e : A |- B~) to mean that an expression ~e~ denotes a function from type ~A~ to type ~B~.
 
 ⚠ Below we write the semantics of expressions as ~⟦e⟧(a) := b~ for values ~a : A~ and ~b : B~.
 However, this is only used to define the meaning of expressions.
 The notation ~⟦e⟧(a)~ is not part of the Simplicity language.
-Only expressions themselves make up the Simplicity expression language.
+Again, only expressions themselves make up the Simplicity language.
 
 ** Basic Expressions
-There are two basic expressions in Simplicity
+There are two basic expressions in Simplicity.
 
 *** Identity Expression
 : iden : A ⊢ A
@@ -114,11 +112,11 @@ The identity expression is a function that returns its argument.
 *** Unit Expression
 : unit : A ⊢ 𝟙
 
-The unit expression is a function that ignores its argument and returns the one value of the unit type.
+The unit expression is a function that ignores its argument and returns the unique value of the unit type.
 : ⟦unit⟧(a) := ⟨⟩
 
 ** Basic Combinators
-There rest of the core Simplicity expression language is form from combinators, which takes subexpressions and combine them to form new expressions.
+There rest of the core Simplicity expression language is formed from combinators, which takes subexpressions and combine them in to new expressions.
 
 We define the type rules for these combinators below, separating the typing requirements of their subexpression with a horizontal line.
 
@@ -154,7 +152,7 @@ The case combinator runs one of two subexpressions depending on whether the valu
 : ⟦case s t⟧⟨σᴸ(a), c⟩ := ⟦s⟧⟨a, c⟩
 : ⟦case s t⟧⟨σᴿ(b), c⟩ := ⟦t⟧⟨b, c⟩
 
-(In the Haskell implementation ~match~ is used instead of ~case~ because ~case~ is a reserved word in Haskell.)
+(In the Haskell implementation ~match~ is used in place of ~case~ because ~case~ is a reserved word in Haskell.)
 
 The ~C~ type provides "context" for the case expression that is data to be shared with both branches.
 
@@ -201,17 +199,20 @@ For that reason we define special notation for this sort of composition
 : …
 
 This notation is designed to resemble a binary number indicating the argument's position.
-While not a perfect analogy, this behaves much like a [[https://en.wikipedia.org/wiki/De_Bruijn_index][De Bruijn index]].
+While not a perfect analogy, these behave much like [[https://en.wikipedia.org/wiki/De_Bruijn_index][De Bruijn indices]].
 
 *** Scribe
 As mentioned before, the Simplicity expression language only denotes functions and not values.
 However, it is possible to use values in Simplicity by treating them as functions from the ~𝟙~ type.
-We use ~scribe~ to denote such functions.
+We use ~scribe~ to express such functions.
 
 :      scribe⟨⟩ := unit : 𝟙 ⊢ 𝟙
 : scribe(σᴸ(a)) := injl scribe(a) : 𝟙 ⊢ A + B
 : scribe(σᴿ(b)) := injr scribe(b) : 𝟙 ⊢ A + B
 :   scribe⟨a,b⟩ := scribe(a) ▵ scribe(b) : 𝟙 ⊢ A × B
+
+Theorem:
+: ⟦scribe(a)⟧⟨⟩ = a
 
 *** Conditional
 We define specialization of the ~case~ expression applied to Bits.
@@ -222,31 +223,31 @@ We define specialization of the ~case~ expression applied to Bits.
 : cond s t := case (drop t) (drop s) : 𝟚 × C ⊢ D
 
 ⚠ The arguments to ~cond~ are the reverse of those to ~case~.
-In programming typically we expect the "then" branch to come before the "else" branch in a conditional, whereas the ~case~ combinator expects the branch for "left" values before the branch for "right" values.
+Typically in programming languages, we expect the "then" branch to come before the "else" branch in a conditional, whereas the ~case~ combinator expects the branch for "left" values before the branch for "right" values.
 
 ** Example Expressions
-
 ⚠ The following examples are for illustration purposes, and are not necessarily part of any standard library of Simplicity expressions as written.
 
 *** Negating a Bit
-
 The following expression uses ~cond~ to negate a bit.
 Because there is no "context" for this conditional, we have to explicitly add an empty context of type ~𝟙~.
 
-: not : iden ▵ unit ; cond scribe(0) scribe(1) : 𝟚 ⊢ 𝟚
+: not := iden ▵ unit ; cond scribe(0) scribe(1) : 𝟚 ⊢ 𝟚
 
 *** Binary Choice
-
 The following expression uses a bit to select between two values of the same type.
 
 : ch := cond OH IH : 𝟚 × (A × A) ⊢ A
 
-*** Exclusive Or of Two Bits
-
+*** Exclusive Or
 The following expression defines the ~xor~ of two bits.
 
 : xor := cond not iden : 𝟚 × 𝟚 ⊢ 𝟚
 
-** Jets
+*** Majority
+Given three bits, return true if and only if the majority of the inputs are true.
 
+: maj := cond (cond (unit ; scribe(1) iden) (cond iden (unit ; scribe(0))) : 𝟚 × (𝟚 × 𝟚) ⊢ 𝟚
+
+** Jets
 While, in principle, you can write any function just using Simplicity's basic combinators, In practice we use [[Jets]] to provide functions for integer arithmetic and the like.
