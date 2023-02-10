@@ -232,7 +232,7 @@ Typically in programming languages, we expect the "then" branch to come before t
 The following expression uses ~cond~ to negate a bit.
 Because there is no "context" for this conditional, we have to explicitly add an empty context of type ~𝟙~.
 
-: not := iden ▵ unit ; cond scribe(0) scribe(1) : 𝟚 ⊢ 𝟚
+: not := iden &&& unit >>> cond scribe(0) scribe(1) : 𝟚 ⊢ 𝟚
 
 *** Binary Choice
 The following expression uses a bit to select between two values of the same type.
@@ -247,7 +247,7 @@ The following expression defines the ~xor~ of two bits.
 *** Majority
 Given three bits, return true if and only if the majority of the inputs are true.
 
-: maj := cond (cond (unit ; scribe(1) iden) (cond iden (unit ; scribe(0))) : 𝟚 × (𝟚 × 𝟚) ⊢ 𝟚
+: maj := cond (cond (unit >>> scribe(1) iden) (cond iden (unit >>> scribe(0))) : 𝟚 × (𝟚 × 𝟚) ⊢ 𝟚
 
 ** Jets
 While, in principle, you can write any function just using Simplicity's basic combinators, In practice we use [[Jets]] to provide functions for integer arithmetic and cryptographic operations and the like.
