@@ -1,4 +1,4 @@
-The disassembled DAG of the standard Simplicity program for a single public key looks as follows.
+The disassembled DAG of the standard Simplicity program for a single public key reads as follows.
 
 #+BEGIN_SRC
    let e0 = Word <32-byte x-only-public-key>     -- : 𝟙 ⊢ 𝟚^256
