@@ -12,7 +12,7 @@ The disassembled DAG of the standard Simplicity program for a single public key 
          in comp e6 e7                           -- : 𝟙 ⊢ 𝟙
 #+END_SRC
 
-For each subexpression above we have a comment showing the inferred type of every subexpression.
+For each subexpression above we have a comment showing the inferred type that expression.
 
 Let's go through this program line by line.
 
