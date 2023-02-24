@@ -1,0 +1,10 @@
+WORK IN PROGRESS
+
+The Commitment Merkle Root (CMR) is one of a couple of different ways of recursively hashing a Simplicity expression.
+When we regard a Simplicity expression as a tree (or, more concisely as, a DAG), we can view it as a Merkle Tree and recursively hash subexprssions, using the Merkle Root of those sub expressions to compute the Merkle Root of the whole expression.
+
+Computing a Merkle Root two advantages over simply serializing a Simplicity expression in a linear format an simply hashing that.
+
+1. It allows for pruning of ~case~ expressions.  Thanks to the Merkle structure we need only those branches that are involved in execution and leave evaluated branches hidden.  This both increases privacy, and usually reduces the amount of on-chain data that needs to be revealed in a Blockchain context.
+2. It naturally identifies repeated subexpressions.  Merkle roots allow one to transparently identify repeated subexpressions in an expression because, by definition, they have the same root.
+
