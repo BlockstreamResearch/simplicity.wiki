@@ -1,12 +1,26 @@
 WORK IN PROGRESS
 
-Simplicity expressions are hashed by computing a Merkle Root of the expression tree.
-Computing a Merkle Root two advantages over simply serializing a Simplicity expression in a linear format an simply hashing that.
+When we regard a Simplicity expression as a tree (or, more concisely as, a DAG), we can view it as a Merkle Tree and recursively hash subexprssions, using the Merkle Root of those sub expressions to compute the Merkle Root of the whole expression.
+Computing a Merkle Root offers two advantages over simply serializing a Simplicity expression in a linear format an simply hashing that.
 
-1. It allows for pruning of ~case~ expressions.  Thanks to the Merkle structure we need only those branches that are involved in execution and leave evaluated branches hidden.  This both increases privacy, and usually reduces the amount of on-chain data that needs to be revealed in a Blockchain context.
+1. It allows for [[Pruning][pruning]] of ~case~ expressions.  Thanks to the Merkle structure we need only those branches that are involved in execution and leave evaluated branches hidden.  This both increases privacy, and usually reduces the amount of on-chain data that needs to be revealed in a Blockchain context.
 2. It naturally identifies repeated subexpressions.  Merkle roots allow one to transparently identify repeated subexpressions in an expression because, by definition, they have the same root.
 
 ** Commitment Merkle Root
 
-The Commitment Merkle Root (CMR) is one of a couple of different ways of recursively hashing a Simplicity expression.
-When we regard a Simplicity expression as a tree (or, more concisely as, a DAG), we can view it as a Merkle Tree and recursively hash subexprssions, using the Merkle Root of those sub expressions to compute the Merkle Root of the whole expression.
+The Commitment Merkle Root (CMR) is one mode of hashing a Simplicity expression for inclusion inside a tapleaf and is "committed to" by an address.
+This hashing mode specifically excludes some parts of Simplicity expressions:
+
+- The content of ~witness~ expressions are excluded.
+- The right subexpresssion of ~disconnect~ expressions are excluded.
+- All typing annotations are excluded. (However jet expressions which always include the type of the jet's inputs and outputs as part of the jet's specification).
+
+~Witness~ content is excluded since this data is intended to be malleable and determined at redemption time.  For example, signatures would be part of witness content.
+
+Similarly, the right subexpression of ~disconnect~ is excluded because this subexpression is determined at redemption time in order to support [[Delegation][delegation]].
+
+Typing information is excluded because the inferred principal types of subexpressions changes after [[Pruning][pruning]] unused branches from ~case~ expressions.  These changes can only generalize the inferred types and cannot affect the results of evaluation.
+
+
+
+
