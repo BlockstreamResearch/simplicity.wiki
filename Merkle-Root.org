@@ -21,6 +21,6 @@ Similarly, the right subexpression of ~disconnect~ is excluded because this sube
 
 Typing information is excluded because the inferred principal types of subexpressions changes after [[Pruning][pruning]] unused branches from ~case~ expressions.  These changes can only generalize the inferred types and cannot affect the results of evaluation.
 
+*** CMR specification.
 
-
-
+The CMR for basic [[Core-Language-Overview#basic-expressions][expressions]] and [[Core-Language-Overview#basic-combinators][combinators]] is defined as a tagged hash consisting of:
