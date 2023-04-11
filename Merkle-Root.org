@@ -25,7 +25,7 @@ Typing information is excluded because the inferred principal types of subexpres
 
 The CMR for basic [[Core-Language-Overview#basic-expressions][expressions]] and [[Core-Language-Overview#basic-combinators][combinators]] is defined as a BIP-0340 tagged hash midstate.
 
-The tag is the string "=Simplicity-= /version/ =\x1F= =Commitment= =\x1F= /combinator-name/", where =\x1F= is the ASCII character for "unit separator" and the current Simplicity version is "=Draft=".  For example, we would use the string "=Simplicity-Draft\x1FCommitment\x1Fcase=" as the tag for the =case= combinator.
+The tag is the string "=Simplicity-= /<version>/ =\x1F= =Commitment= =\x1F= /<combinator-name>/", where =\x1F= is the ASCII character for "unit separator" and the current Simplicity version is "=Draft=".  For example, we would use the string "=Simplicity-Draft\x1FCommitment\x1Fcase=" as the tag for the =case= combinator.
 
 For basic expressions without children we the CMR is the SHA-256 midstate that just includes the BIP-0340 tag:
 
