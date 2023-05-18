@@ -38,3 +38,7 @@ connect=simplicity-test.blockstream.dev:51515
 ## Funds
 
 You can post your testnetwork address on [libera.chat](https://libera.chat/) IRC `##simplicity` and ask for funds.
+
+## Forks
+
+This test network may be hard forked or reset from time to time as we deem necessary.  In particular, expect new jets to be hard forked in over time.
