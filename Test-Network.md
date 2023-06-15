@@ -42,3 +42,7 @@ You can post your testnetwork address on [libera.chat](https://libera.chat/) IRC
 ## Forks
 
 This test network may be hard forked or reset from time to time as we deem necessary.  In particular, expect new jets to be hard forked in over time.
+
+### simplicityregtest0-1.0
+
+Version `simplicityregtest0-1.0` fixes a crashing bug, and adds several new jets.  While this is a hard fork, it is compatible with the `simplicityregtest0`.  You do not need to redownload the chain; simply updating your client suffices.
