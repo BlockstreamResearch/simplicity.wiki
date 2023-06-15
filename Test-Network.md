@@ -45,4 +45,4 @@ This test network may be hard forked or reset from time to time as we deem neces
 
 ### simplicityregtest0-1.0
 
-Version `simplicityregtest0-1.0` fixes a crashing bug, and adds several new jets.  While this is a hard fork, it is compatible with the `simplicityregtest0`.  You do not need to redownload the chain; simply updating your client suffices.
+Version `simplicityregtest0-1.0` fixes a crashing bug, and hard forks in several new jets.  While this is a hard fork, it is compatible with the `simplicityregtest0`.  You do not need to redownload the chain; simply updating your client suffices.
