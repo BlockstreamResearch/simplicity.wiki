@@ -1,22 +1,22 @@
-# `simplicityregtest0`
+# `simplicityregtest1`
 
-Our first public test network for Simplicity.
+Our second public test network for Simplicity.
 
-This requires building the [`simplicityregtest0-1.0`](https://github.com/ElementsProject/elements/releases/tag/simplicityregtest0-1.0) version of Elements or the latest [`simplicity`](https://github.com/ElementsProject/elements/tree/simplicity) Elements branch.
+This requires building the [`simplicityregtest1-0.0`](https://github.com/ElementsProject/elements/releases/tag/simplicityregtest1-0.0) version of Elements.
 
 ## Configuration
 
 You will need to use the following `elements.conf` file (in your`.elements` directory)
 
 ```
-chain=simplicityregtest0
-[simplicityregtest0]
+chain=simplicityregtest1
+[simplicityregtest1]
 validatepegin=0
 anyonecanspendaremine=0
 fallbackfee=0.00004
 initialfreecoins=2100000000000000
 con_dyna_deploy_start=-1
-con_max_block_sig_size=150
+con_max_block_sig_size=151
 con_has_parent_chain=0
 parentgenesisblockhash=NULL
 daemon=1
@@ -37,11 +37,19 @@ connect=simplicity-test.blockstream.dev:51515
 
 ## Funds
 
-You can post your testnetwork address on [libera.chat](https://libera.chat/) IRC `##simplicity` and ask for funds.
+You can post your test network address on [libera.chat](https://libera.chat/) IRC `##simplicity` and ask for funds.
 
 ## Forks
 
 This test network may be hard forked or reset from time to time as we deem necessary.  In particular, expect new jets to be hard forked in over time.
+
+### simplicityregtest1-0.0
+
+With version `simplicityregtest1-0.0` a brand new test network has been started.
+
+In addition to a series of new jets for basic arithmetic operations, including division, mix, max, and more, the specifications of all jets have been updated to include a commitment to their assign cost (in terms of milliWU).
+
+This changes have invalidated all previous addresses, hence the need to start a new test network
 
 ### simplicityregtest0-1.0
 
