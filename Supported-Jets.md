@@ -33,8 +33,11 @@
 | right-pad-low |  |  |   |   |   |  |   |   |   |
 | right-pad-high |  |  |   |   |   |  |   |   |   |
 | right-extend |  |  |   |   |   |  |   |   |   |
+| left-shift-with |  |  |   |   |   |  |   |   |   |
+| left-shift |  |  |   |   |   |  |   |   |   |
 | right-shift-with |  |  |   |   |   |  |   |   |   |
 | right-shift |  |  |   |   |   |  |   |   |   |
+| left-rotate |  |  |   |   |   |  |   |   |   |
 | right-rotate |  |  |   |   |   |  |   |   |   |
 | transpose |  |  |   |   |   |  |   |   |   |
 | find-first-high |  |  |   |   |   |  |   |   |   |
