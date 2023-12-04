@@ -32,7 +32,7 @@ blech32_hrp=tlq
 pchmessagestart=534d5030
 dynamic_epoch_length=1000
 signblockscript=51210324b376dec5d9bc8eaa110dba0510f792efd65e1e10346c5425936382d663ef4351ae
-connect=simplicity-test.blockstream.dev:51515
+connect=simplicity-test.dev.blockstream.com:51515
 ```
 
 ## Funds
