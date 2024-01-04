@@ -264,7 +264,7 @@
 | tapleaf-hash | 1 | 2<sup>256</sup> | Yes |
 | tappath-hash | 1 | 2<sup>256</sup> | Yes |
 | outpoint-hash | Ctx8 × (S(2<sup>256</sup>) × Outpoint) | Ctx8 | Yes |
-| asset-amount-hash | Ctx8 × (Asset(1) × Asset(1)) | Ctx8 | Yes |
+| asset-amount-hash | Ctx8 × (Asset(1) × Amount(1)) | Ctx8 | Yes |
 | nonce-hash | Ctx8 × (S(Nonce)) | Ctx8 | Yes |
 | annex-hash | Ctx8 × (S(2<sup>256</sup>)) | Ctx8 | Yes |
 | build-tapleaf-simplicity | 2<sup>256</sup> | 2<sup>256</sup> | Yes |
@@ -313,12 +313,12 @@
 | num-outputs | 1 | 2<sup>32</sup> | Yes |
 | lock-time | 1 | Lock | Yes |
 | output-asset | 2<sup>32</sup> | S(Asset(1)) | Yes |
-| output-amount | 2<sup>32</sup> | S(Asset(1) × Asset(1)) | Yes |
+| output-amount | 2<sup>32</sup> | S(Asset(1) × Amount(1)) | Yes |
 | output-nonce | 2<sup>32</sup>| S(S(Nonce)) | Yes |
 | output-script-hash | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | output-null-datum | 2<sup>32</sup> × 2<sup>32</sup> | S(S(2<sup>2</sup> × 2<sup>256</sup> + (2 + 2<sup>4</sup>))) | Yes |
 | output-is-fee | Index | S(2) | Yes |
-| output-surjection-proof| 2<sup>32</sup> | 2<sup>256</sup> | Yes |
+| output-surjection-proof| 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | output-range-proof | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | total-fee | Index | ExplicitAsset | Yes |
 | current-pegin | 1 | S(2<sup>256</sup>) | Yes |
@@ -339,7 +339,7 @@
 | input-pegin | 2<sup>32</sup> | S(S(2<sup>256</sup>)) | Yes |
 | input-prev-outpoint | 2<sup>32</sup> | S(Output) | Yes |
 | input-asset | 2<sup>32</sup> | S(Asset(1)) | Yes |
-| input-amount | 2<sup>32</sup> | S(Asset(1) × Asset(1)) | Yes |
+| input-amount | 2<sup>32</sup> | S(Asset(1) × Amount(1)) | Yes |
 | input-script-hash | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | input-sequence | 2<sup>32</sup> | S(2<sup>32</sup>) | Yes |
 | input-annex-hash | 2<sup>32</sup> | S(S(2<sup>256</sup>)) | Yes |
@@ -349,7 +349,7 @@
 | reissuance-entropy | 2<sup>32</sup> | S(S(2<sup>256</sup>)) | Yes |
 | issuance-asset-amount | 2<sup>32</sup> | S(S(Amount(1))) | Yes |
 | issuance-token-amount | 2<sup>32</sup> | S(S(TokenAmount(1))) | Yes |
-| issuance-asset-proof | 2<sup>32</sup> | S(2) | Yes |
+| issuance-asset-proof | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | issuance-token-proof | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | tapleaf-version | 1 | 2<sup>8</sup>  | Yes |
 | tapbranch | 2<sup>8</sup> | S(2<sup>256</sup>) | Yes |
