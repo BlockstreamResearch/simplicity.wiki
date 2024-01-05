@@ -1,4 +1,4 @@
-## B.2.3.9. Output Script Hash 
+## B.3.4.10. Output Script Hash 
 
 ### Definition
 
