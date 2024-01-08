@@ -247,7 +247,7 @@
 | [output-scripts-hash](https://github.com/BlockstreamResearch/simplicity/wiki/output-scripts-hash) | 1 | 2<sup>256</sup> | Yes |
 | [output-nonces-hash](https://github.com/BlockstreamResearch/simplicity/wiki/output-nonces-hash) | 1 | 2<sup>256</sup> | Yes |
 | [output-range-proofs-hash](https://github.com/BlockstreamResearch/simplicity/wiki/output-range-proofs-hash) | 1 | 2<sup>256</sup> | Yes |
-| [output-surjection-proofs-hash](https://github.com/BlockstreamResearch/simplicity/wiki/output-surjection-proofs-hash) | 1 | 2<sup>256</sup> | Yes |
+| [output-surjection-proofs-hash](https://github.com/BlockstreamResearch/simplicity/wiki/output-surjection-proofs-hash) | 1 | S(2<sup>256</sup>) | Yes |
 | [input-outpoints-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-outpoints-hash) | 1 | 2<sup>256</sup> | Yes |
 | [input-sequences-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-sequences-hash) | 1 | 2<sup>256</sup> | Yes |
 | [input-annexes-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-annexes-hash) | 1 | 2<sup>256</sup> | Yes |
@@ -325,7 +325,7 @@
 | [num-outputs](https://github.com/BlockstreamResearch/simplicity/wiki/num-outputs) | 1 | 2<sup>32</sup> | Yes |
 | [lock-time](https://github.com/BlockstreamResearch/simplicity/wiki/lock-time) | 1 | Lock | Yes |
 | [output-asset](https://github.com/BlockstreamResearch/simplicity/wiki/output-asset) | 2<sup>32</sup> | S(Asset(1)) | Yes |
-| [output-amount](https://github.com/BlockstreamResearch/simplicity/wiki/output-amount) | 2<sup>32</sup> | S(Asset(1) × Asset(1)) | Yes |
+| [output-amount](https://github.com/BlockstreamResearch/simplicity/wiki/output-amount) | 2<sup>32</sup> | S(Asset(1) × Amount(1)) | Yes |
 | [output-nonce](https://github.com/BlockstreamResearch/simplicity/wiki/output-nonce) | 2<sup>32</sup> | S(S(Nonce)) | Yes |
 | [output-script-hash](https://github.com/BlockstreamResearch/simplicity/wiki/output-script-hash) | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | [output-null-datum](https://github.com/BlockstreamResearch/simplicity/wiki/output-null-datum) | 2<sup>32</sup> × 2<sup>32</sup> | S(S(2<sup>2</sup> × 2<sup>256</sup> + (2 + 2<sup>4</sup>))) | Yes |
@@ -351,7 +351,7 @@
 | [input-pegin](https://github.com/BlockstreamResearch/simplicity/wiki/input-pegin) | 2<sup>32</sup> | S(S(2<sup>256</sup>)) | Yes |
 | [input-prev-outpoint](https://github.com/BlockstreamResearch/simplicity/wiki/input-prev-outpoint) | 2<sup>32</sup> | S(Output) | Yes |
 | [input-asset](https://github.com/BlockstreamResearch/simplicity/wiki/input-asset) | 2<sup>32</sup> | S(Asset(1)) | Yes |
-| [input-amount](https://github.com/BlockstreamResearch/simplicity/wiki/input-amount) | 2<sup>32</sup> | S(Asset(1) × Asset(1)) | Yes |
+| [input-amount](https://github.com/BlockstreamResearch/simplicity/wiki/input-amount) | 2<sup>32</sup> | S(Asset(1) × Amount(1)) | Yes |
 | [input-script-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-script-hash) | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | [input-sequence](https://github.com/BlockstreamResearch/simplicity/wiki/input-sequence) | 2<sup>32</sup> | S(2<sup>32</sup>) | Yes |
 | [input-annex-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-annex-hash) | 2<sup>32</sup> | S(S(2<sup>
