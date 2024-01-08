@@ -354,7 +354,7 @@
 | [input-amount](https://github.com/BlockstreamResearch/simplicity/wiki/input-amount) | 2<sup>32</sup> | S(Asset(1) × Amount(1)) | Yes |
 | [input-script-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-script-hash) | 2<sup>32</sup> | S(2<sup>256</sup>) | Yes |
 | [input-sequence](https://github.com/BlockstreamResearch/simplicity/wiki/input-sequence) | 2<sup>32</sup> | S(2<sup>32</sup>) | Yes |
-| [input-annex-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-annex-hash) | 2<sup>32</sup> | S(S(2<sup>
+| [input-annex-hash](https://github.com/BlockstreamResearch/simplicity/wiki/input-annex-hash) | 2<sup>32</sup> | S(S(2<sup>256</sup>)) | Yes |
 
 Other Jets:
 * TODO
