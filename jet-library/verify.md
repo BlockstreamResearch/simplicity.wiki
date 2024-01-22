@@ -7,7 +7,7 @@
 ### Encoding
 
 
-verify := [110]<sub>2</sub> • 1 • 1
+verify := [110]<sub>2</sub> • 1 • 1 <br>
 verify: 2 → 1
 
 
