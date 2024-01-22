@@ -1,12 +1,15 @@
-## B.1.1.1. Verify 
+## B.1.1.1. Verify
 
 ### Definition
 
 (Add your definition here)
 
-### Properties
+### Encoding
 
-(Add properties here)
+```
+verify := [110]<sub>2</sub> • 1 • 1
+verify: 2 → 1
+```
 
 ### Examples
 
