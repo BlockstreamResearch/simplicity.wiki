@@ -18,13 +18,21 @@ Returns the all 0 bit sequence.
 * ⌜low<sub>32</sub>⌝ := [1100100110001]
 * ⌜low<sub>64</sub>⌝ := [1100100110010]
 
-## Aliases:
+## Evaluation cost
+
+* $(low<sub>1</sub>) := 0.173 WU
+* $(low<sub>8</sub>) := 0.173 WU
+* $(low<sub>16</sub>) := 0.172 WU
+* $(low<sub>32</sub>) := 0.170 WU
+* $(low<sub>64</sub>) := 0.162 WU
+
+## Aliases
 
 * zero<sub>1</sub> := low<sub>1</sub> : 1 → 2
-* zero<sub>8</sub> := low<sub>1</sub> : 1 → 2<sup>8</sup>
-* zero<sub>16</sub> := low<sub>1</sub> : 1 → 2<sup>16</sup>
-* zero<sub>32</sub> := low<sub>1</sub> : 1 → 2<sup>32</sup>
-* zero<sub>64</sub> := low<sub>1</sub> : 1 → 2<sup>64</sup>
+* zero<sub>8</sub> := low<sub>8</sub> : 1 → 2<sup>8</sup>
+* zero<sub>16</sub> := low<sub>16</sub> : 1 → 2<sup>16</sup>
+* zero<sub>32</sub> := low<sub>32</sub> : 1 → 2<sup>32</sup>
+* zero<sub>64</sub> := low<sub>64</sub> : 1 → 2<sup>64</sup>
 
 ## Examples
 
