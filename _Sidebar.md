@@ -6,4 +6,3 @@
 - [Test Network](https://github.com/BlockstreamResearch/simplicity/wiki/Test-Network)
 - [Core Language Overview](https://github.com/BlockstreamResearch/simplicity/wiki/Core-Language-Overview)
 - [Merkle Root](https://github.com/BlockstreamResearch/simplicity/wiki/Merkle-Root)
-- [Supported Jets](https://github.com/BlockstreamResearch/simplicity/wiki/Supported-Jets)
