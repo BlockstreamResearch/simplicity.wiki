@@ -2,21 +2,21 @@
 
 Our second public test network for Simplicity.
 
-This requires building the [`simplicityregtest1-0.0`](https://github.com/ElementsProject/elements/releases/tag/simplicityregtest1-0.0) version of Elements.
+This requires building the [`simplicityregtest2-0.0`](https://github.com/ElementsProject/elements/releases/tag/simplicityregtest2-0.0) version of Elements.
 
 ## Configuration
 
 You will need to use the following `elements.conf` file (in your`.elements` directory)
 
 ```
-chain=simplicityregtest1
-[simplicityregtest1]
+chain=simplicityregtest2
+[simplicityregtest2]
 validatepegin=0
 anyonecanspendaremine=0
 fallbackfee=0.00004
 initialfreecoins=2100000000000000
 con_dyna_deploy_start=-1
-con_max_block_sig_size=151
+con_max_block_sig_size=152
 con_has_parent_chain=0
 parentgenesisblockhash=NULL
 daemon=1
