@@ -1,4 +1,4 @@
-# `simplicityregtest1`
+# `simplicityregtest2`
 
 Our second public test network for Simplicity.
 
@@ -42,6 +42,15 @@ You can post your test network address on [libera.chat](https://libera.chat/) IR
 ## Forks
 
 This test network may be hard forked or reset from time to time as we deem necessary.  In particular, expect new jets to be hard forked in over time.
+
+### simplicityregtest1-0.0
+
+`simplicityregtest2-0.0` is expected to be our final regtest network before launch.
+
+We have our final set of jets prepared and have reassessed all the jet costs, changing most addresses used in the previous test network.
+
+Note: the jet names are still hashed with the "DRAFT" version number, and this will be changed in the launched version of Simplicity.
+So none of the CMRs and addresses in this regtest version will be compatible with the launched version.
 
 ### simplicityregtest1-0.0
 
