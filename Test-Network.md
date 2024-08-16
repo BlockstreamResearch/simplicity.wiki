@@ -43,7 +43,7 @@ You can post your test network address on [libera.chat](https://libera.chat/) IR
 
 This test network may be hard forked or reset from time to time as we deem necessary.  In particular, expect new jets to be hard forked in over time.
 
-### simplicityregtest1-0.0
+### simplicityregtest2-0.0
 
 `simplicityregtest2-0.0` is expected to be our final regtest network before launch.
 
