@@ -2,7 +2,7 @@
 
 Our second public test network for Simplicity.
 
-This requires building the [`simplicityregtest2-0.0`](https://github.com/ElementsProject/elements/releases/tag/simplicityregtest2-0.0) version of Elements.
+This requires building the [`simplicityregtest2-1.0`](https://github.com/ElementsProject/elements/releases/tag/simplicityregtest2-1.0) version of Elements.
 
 ## Configuration
 
@@ -42,6 +42,10 @@ You can post your test network address on [libera.chat](https://libera.chat/) IR
 ## Forks
 
 This test network may be hard forked or reset from time to time as we deem necessary.  In particular, expect new jets to be hard forked in over time.
+
+### simplicityregtest2-1.0
+
+`simplicityregtest2-1.0` is chain compatible hard-fork that adds two jets: BuildTaptweak and TapdataInit.
 
 ### simplicityregtest2-0.0
 
